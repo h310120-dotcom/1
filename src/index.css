@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-[#E0DED8] text-slate-800 overflow-x-hidden;
+    cursor: none; /* Hide default cursor for custom cursor */
+  }
+  
+  /* Ensure links and buttons don't show default cursor either, we will handle hover states */
+  a, button, input, textarea {
+    cursor: none;
+  }
+}
+
+/* Clean & Minimalist Utilities (Replacing Brutalism) */
+@layer utilities {
+  .brutal-border {
+    @apply border border-slate-200 rounded-2xl;
+  }
+  .brutal-shadow {
+    @apply shadow-sm shadow-slate-200/50;
+    transition: all 0.3s ease;
+  }
+  .brutal-shadow:hover {
+    @apply shadow-md shadow-slate-200/50 -translate-y-1;
+  }
+  .brutal-shadow-sm {
+    @apply shadow-sm shadow-slate-200/30 rounded-xl;
+    transition: all 0.3s ease;
+  }
+  .brutal-shadow-sm:hover {
+    @apply shadow shadow-slate-200/50 -translate-y-0.5;
+  }
+}
+
